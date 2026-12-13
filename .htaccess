@@ -1,0 +1,11 @@
+DirectoryIndex index.php
+
+<FilesMatch "^(auth-config\.php|auth\.php|supabase_schema\.sql|INSTRUCCIONES_BD\.md|INSTRUCCIONES_LOGIN_PHP\.md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
