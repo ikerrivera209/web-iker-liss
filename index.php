@@ -357,22 +357,22 @@ $currentUser = require_login();
 
   <div class="gallery__grid">
     <button class="gallery__item" data-caption="TE AMO">
-      <img src="FOTO 1.jpeg" alt="Foto de la pareja 1">
+      <img src="foto 1.jpeg" alt="Foto de la pareja 1">
     </button>
     <button class="gallery__item" data-caption="TE ADORO">
-      <img src="FOTO 2.jpeg" alt="Foto de la pareja 2">
+      <img src="foto 2.jpeg" alt="Foto de la pareja 2">
     </button>
     <button class="gallery__item" data-caption="TE QUIERO">
-      <img src="FOTO 3.jpeg" alt="Foto de la pareja 3">
+      <img src="foto 3.jpeg" alt="Foto de la pareja 3">
     </button>
     <button class="gallery__item" data-caption="TE RESPETO">
-      <img src="FOTO 4.jpeg" alt="Foto de la pareja 4">
+      <img src="foto 4.jpeg" alt="Foto de la pareja 4">
     </button>
     <button class="gallery__item" data-caption="TE ELIJO">
-      <img src="FOTO 5.jpeg" alt="Foto de la pareja 5">
+      <img src="foto 5.jpeg" alt="Foto de la pareja 5">
     </button>
     <button class="gallery__item" data-caption="TE AMUUUU">
-      <img src="FOTO 6.jpeg" alt="Foto de la pareja 6">
+      <img src="foto 6.jpeg" alt="Foto de la pareja 6">
     </button>
   </div>
 </section>
