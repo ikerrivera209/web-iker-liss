@@ -42,14 +42,18 @@ $currentUser = require_login();
 <!-- ===================== HERO ===================== -->
 <header class="hero" id="inicio">
   <div class="hero__media">
-    <!-- reemplaza el src por la foto de portada -->
-    <img src="foto inicio.jpeg" alt="Foto de portada de la pareja" id="heroImage">
+    <div class="hero__slides" id="heroSlides">
+      <img src="foto inicio.jpeg" alt="Foto de portada de la pareja" class="hero__slide is-active">
+    </div>
     <div class="hero__overlay"></div>
   </div>
+  <button type="button" class="hero__arrow hero__arrow--prev" id="heroPrev" aria-label="Foto anterior">&#8249;</button>
+  <button type="button" class="hero__arrow hero__arrow--next" id="heroNext" aria-label="Foto siguiente">&#8250;</button>
   <div class="hero__content">
     <p class="eyebrow">nuestra historia</p>
     <h1 class="hero__title"><span data-name="1">IKER</span> <em>&amp;</em> <span data-name="2">LISS</span></h1>
     <p class="hero__date">Desde el <span id="startDateLabel">02 de febrero, 2026</span></p>
+    <div class="hero__dots" id="heroDots" role="tablist" aria-label="Seleccionar foto de portada"></div>
     <a href="#contador" class="scroll-cue" aria-label="Bajar a la siguiente sección">
       <span></span>
     </a>
@@ -397,8 +401,17 @@ $currentUser = require_login();
 </footer>
 
 
+<?php
+$heroFolderFiles = glob(__DIR__ . '/fotos-inicio/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', GLOB_BRACE) ?: [];
+$heroFolderImages = array_map(
+    static fn(string $path): string => 'fotos-inicio/' . basename($path),
+    $heroFolderFiles
+);
+sort($heroFolderImages);
+?>
 <script>
 window.CURRENT_COUPLE_USER = <?= json_encode($currentUser['username'], JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+window.HERO_FOLDER_IMAGES = <?= json_encode($heroFolderImages, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>;
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>

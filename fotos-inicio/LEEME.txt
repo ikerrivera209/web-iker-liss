@@ -1,0 +1,2 @@
+Agrega aqui cualquier foto (.jpg, .jpeg, .png, .webp) que quieras que aparezca automaticamente en el carrusel del inicio.
+Tambien puedes editar la lista HERO_IMAGES al principio de script.js para elegir o reordenar tus fotos.

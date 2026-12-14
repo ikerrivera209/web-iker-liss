@@ -5,6 +5,22 @@ const START_DATE = new Date('2026-02-02T00:00:00'); // fecha en que empezaron
 const NAME_1 = 'iker';
 const NAME_2 = 'liss';
 
+// Fotos del carrusel principal (puedes agregar o quitar nombres de archivo aquí,
+// o simplemente soltar fotos nuevas dentro de la carpeta "fotos-inicio/")
+const HERO_IMAGES = [
+  'foto inicio.jpeg',
+  'foto parque ecologico.jpeg',
+  'foto 1.jpeg',
+  'foto 2.jpeg',
+  'foto 3.jpeg',
+  'foto 4.jpeg',
+  'foto 5.jpeg',
+  'foto 6.jpeg',
+  // 'foto 5.jpeg',
+  // 'foto 6.jpeg',
+];
+const HERO_SLIDE_INTERVAL_MS = 5000;
+
 /* =====================================================
    Utilidades de fecha
 ===================================================== */
@@ -520,7 +536,7 @@ function initGallery(){
   items.forEach(item => observer.observe(item));
 }
 /* =====================================================
-   Nombres y fecha de inicio en el hero
+   Nombres, fecha de inicio y carrusel en el hero
 ===================================================== */
 function initHeroText(){
   const nameEls = document.querySelectorAll('[data-name]');
@@ -531,6 +547,119 @@ function initHeroText(){
   if (startLabel) startLabel.textContent = formatStartDate(START_DATE);
 
   document.title = `Nosotros — ${NAME_1} & ${NAME_2}`;
+}
+
+function initHeroCarousel(){
+  const slidesEl = document.getElementById('heroSlides');
+  const dotsEl = document.getElementById('heroDots');
+  const prevBtn = document.getElementById('heroPrev');
+  const nextBtn = document.getElementById('heroNext');
+  const heroEl = document.getElementById('inicio');
+  if (!slidesEl) return;
+
+  const folderImages = Array.isArray(window.HERO_FOLDER_IMAGES) ? window.HERO_FOLDER_IMAGES : [];
+  const images = Array.from(new Set([...HERO_IMAGES, ...folderImages])).filter(Boolean);
+  if (images.length === 0) return;
+
+  slidesEl.innerHTML = '';
+  if (dotsEl) dotsEl.innerHTML = '';
+
+  const slideEls = images.map((src, idx) => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = `Foto de portada de la pareja ${idx + 1}`;
+    img.className = idx === 0 ? 'hero__slide is-active' : 'hero__slide';
+    slidesEl.appendChild(img);
+    return img;
+  });
+
+  if (images.length <= 1){
+    if (prevBtn) prevBtn.hidden = true;
+    if (nextBtn) nextBtn.hidden = true;
+    if (dotsEl) dotsEl.hidden = true;
+    return;
+  }
+
+  let current = 0;
+  let timer = null;
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const dotEls = images.map((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = idx === 0 ? 'hero__dot is-active' : 'hero__dot';
+    dot.setAttribute('aria-label', `Ver foto ${idx + 1} de ${images.length}`);
+    dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    dot.addEventListener('click', () => {
+      goTo(idx);
+      restartTimer();
+    });
+    dotsEl?.appendChild(dot);
+    return dot;
+  });
+
+  function goTo(index){
+    const nextIdx = (index + slideEls.length) % slideEls.length;
+    if (nextIdx === current) return;
+
+    slideEls[current].classList.remove('is-active');
+    dotEls[current]?.classList.remove('is-active');
+    dotEls[current]?.setAttribute('aria-selected', 'false');
+
+    current = nextIdx;
+    slideEls[current].classList.add('is-active');
+    dotEls[current]?.classList.add('is-active');
+    dotEls[current]?.setAttribute('aria-selected', 'true');
+  }
+
+  function startTimer(){
+    if (prefersReduced || timer !== null) return;
+    timer = setInterval(() => goTo(current + 1), HERO_SLIDE_INTERVAL_MS);
+  }
+
+  function stopTimer(){
+    if (timer !== null){
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function restartTimer(){
+    stopTimer();
+    startTimer();
+  }
+
+  prevBtn?.addEventListener('click', () => {
+    goTo(current - 1);
+    restartTimer();
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    goTo(current + 1);
+    restartTimer();
+  });
+
+  // Deslizar con el dedo en móvil
+  let touchStartX = null;
+  heroEl?.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0]?.clientX ?? null;
+  }, { passive: true });
+  heroEl?.addEventListener('touchend', (e) => {
+    if (touchStartX === null) return;
+    const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 45){
+      goTo(dx < 0 ? current + 1 : current - 1);
+      restartTimer();
+    }
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopTimer();
+    else startTimer();
+  });
+
+  startTimer();
 }
 
 /* =====================================================
@@ -927,6 +1056,7 @@ function initReasons(){
 ===================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   initHeroText();
+  initHeroCarousel();
   initNav();
   initGallery();
   initLetters();
