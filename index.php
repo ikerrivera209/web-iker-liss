@@ -28,6 +28,7 @@ $currentUser = require_login();
     <li><a href="#cartas">Cartas</a></li>
     <li><a href="#razones">Razones</a></li>
     <li><a href="#galeria">Galería</a></li>
+    <li><a href="adviento.php" class="nav__advent">Adviento</a></li>
   </ul>
   <div class="nav__session">
     <span class="nav__user"><?= htmlspecialchars($currentUser['name'], ENT_QUOTES, 'UTF-8') ?></span>
@@ -206,6 +207,11 @@ $currentUser = require_login();
         </div>
         <p class="anniversary-cal__note" id="annivCalNote">El <strong>2 de febrero</strong> celebramos 1 año juntos <span aria-hidden="true">&#10084;</span></p>
       </div>
+    </div>
+
+    <div class="advent-promo">
+      <p class="advent-promo__text">Especial de diciembre: descubre una frase nueva cada día rumbo a Navidad.</p>
+      <a href="adviento.php" class="advent-promo__btn">Abrir Calendario de Adviento &#8594;</a>
     </div>
   </div>
 </section>
